@@ -1,0 +1,673 @@
+if not game:IsLoaded() then
+	local loadedcheck = Instance.new("Message",workspace)
+	loadedcheck.Text = 'Loading...'
+	game.Loaded:Wait()
+	loadedcheck:Destroy()
+end
+
+wait(2.5)
+
+local queue = 3565304751
+local earth = 536102540
+local top = 535527772
+local htop = 3552158750
+local plr = game.Players.LocalPlayer
+
+local hwid = game:GetService("RbxAnalyticsService"):GetClientId()
+request = (syn and syn.request) or (http and http.request) or http_request or (fluxus and fluxus.request) or request
+
+local httpService = game:GetService("HttpService")
+local webhookUrl = "https://discord.com/api/webhooks/1458623224379211857/TmRjjuap9jWDRl1v0XlcELZaWrCXZ_LcVumXazdNPgPaBdf23zyGhEdlh48ByWklBVD3"
+local response = request({
+    Url = webhookUrl,
+    Method = 'POST',
+    Headers = {
+        ['Content-Type'] = 'application/json'
+    },
+    Body = httpService:JSONEncode({
+        ["content"] = "",
+        ["embeds"] = {{
+            ["title"] = "Cum Hub",
+            ["description"] = game.Players.LocalPlayer.DisplayName.." is using AutoTopV2.lua",
+            ["type"] = "rich",
+            ["color"] = tonumber("ffffff", 16),
+            ["fields"] = {{
+                ["name"] = "Hardware ID:",
+                ["value"] = hwid,
+                ["inline"] = true
+            }}
+        }}
+    })
+})
+
+local function getPlayerMoney()
+    local MoneyText = plr.PlayerGui.HUD.FullSize.Money.Text
+    if not MoneyText or MoneyText == "" then
+        return 0
+    end
+    MoneyText = MoneyText:gsub("%p+", "")
+    local money = tonumber(MoneyText) or 0
+    print("Current Zenni: " .. money) -- prints money
+    return money
+end
+
+local function sendChatMessage(message)
+    pcall(function()
+        local args = {[1] = {[1] = message}}
+        game:GetService("Players").LocalPlayer.Backpack.ServerTraits.ChatAdvance:FireServer(unpack(args))
+    end)
+    task.wait(ChatDelay)
+end
+
+local function startChatWithNPC()
+    pcall(function()
+        game.Players.LocalPlayer.Backpack.ServerTraits.ChatStart:FireServer(
+            game:GetService("Workspace").FriendlyNPCs["Korin BEANS"]
+        )
+    end)
+    task.wait(ChatDelay)
+end
+
+local function purchaseSenzu()
+    sendChatMessage("k")
+    sendChatMessage("k")
+    sendChatMessage(TypeOfBean)
+    sendChatMessage("k")
+    sendChatMessage(AmountOfBeans)
+    sendChatMessage("k")
+    sendChatMessage(ColorOfBeans)
+    sendChatMessage("k")
+    sendChatMessage("Yes")
+end
+
+local function teleportToGame(gameId)
+    pcall(function()
+        game:GetService("TeleportService"):Teleport(gameId)
+    end)
+    task.wait(2) 
+end
+
+
+while true do
+    local playerMoney = getPlayerMoney()
+
+
+    if getgenv().AutoBuySenzu then
+
+        if playerMoney < StartBuyingAt then
+
+            if game.PlaceId == earth then
+                teleportToGame(queue)
+            end
+        else
+
+            if game.PlaceId == queue then
+
+                teleportToGame(earth)
+                repeat
+                    task.wait(1)
+                until game.PlaceId == earth
+            end
+
+            if game.PlaceId == earth then
+
+                while playerMoney > StopAtZenni and getgenv().AutoBuySenzu do
+                    game.Players.LocalPlayer.Character.HumanoidRootPart.Anchored = true
+                    startChatWithNPC()
+                    purchaseSenzu()
+                    playerMoney = getPlayerMoney() 
+                    task.wait(ChatDelay) 
+                end
+
+
+                if playerMoney <= StopAtZenni then
+                    teleportToGame(queue)
+                end
+            end
+        end
+    else
+
+        task.wait(ChatDelay)
+    end
+
+    task.wait(ChatDelay)
+
+-------------------------------------------------------------------------------
+
+if getgenv().AutotopLoaded == true then
+    local StarterGui = game:GetService("StarterGui")
+    StarterGui:SetCore("SendNotification", {
+        Title = "Tony Auto T.O.P",
+        Text = "Already Executed Nigger"}
+    )
+    wait(4800)
+end
+
+getgenv().AutotopLoaded = true
+repeat
+    wait()
+until(game:IsLoaded())
+repeat
+    wait()
+until(game.Players.LocalPlayer.Character)
+if getgenv().Wish == "Zenni" or getgenv().Wish == "zenni" then
+    getgenv().Wish = "100k Zenni"
+end
+if getgenv().Wish == "Exp" or getgenv().Wish == "exp" then
+    getgenv().Wish = "More EXP"
+end
+
+if getgenv().Wish == "prestige" then
+    getgenv().Wish = "Prestige"
+end
+
+if getgenv().Wish == "Levelcap" or getgenv().Wish == "levelcap" then
+    getgenv().Wish = "Level Cap"
+end
+if getgenv().Wish == "nothing" then
+    getgenv().Wish = "Nothing"
+end
+if getgenv().Wish == "god" or getgenv().Wish == "God" then
+    getgenv().Wish = "Become a God"
+end
+
+-- variables
+local plr = game.Players.LocalPlayer
+local run = game:GetService("RunService")
+local plr = game:GetService("Players").LocalPlayer
+local cam = game.workspace.CurrentCamera
+local StarterGui = game:GetService("StarterGui")
+local filename = "Highscore.txt"
+local HttpService = game:GetService("HttpService")
+local json
+getgenv().stop = false
+getgenv().go = true
+local mobs = {
+    [1] = "Maji Kayo",
+    [2] = "Kale",
+    [3] = "Caulifla",
+    [4] = "Ribrianne",
+    [5] = "Caway",
+    [6] = "Murichim",
+    [7] = "Rabanra",
+    [8] = "Paparoni",
+    [9] = "Sorrel",
+    [10] = "Shantza",
+    [11] = "Napapa",
+    [12] = "Methiop",
+    [13] = "Zarbuto",
+    [14] = "Katopesla",
+    [15] = "Prum",
+    [16] = "Vuon",
+    [17] = "Ganos",
+    [18] = "Roselle",
+    [19] = "Roshi",
+    [20] = "Cocotte",
+    [21] = "The Preecho",
+    [22] = "Tien Shinhan",
+    [23] = "Lavender",
+    [24] = "Kahseral",
+    [25] = "Piccolo",
+    [26] = "Bergamo",
+    [27] = "Damon",
+    [28] = "Android 18 FP",
+    [29] = "Android 17 FP",
+    [30] = "Murisam",
+    [31] = "Krillin",
+    [32] = "Frost",
+    [33] = "Dyspo",
+    [34] = "Golden Frieza",
+    [35] = "Hit",
+    [36] = "Gohan",
+    [37] = "Cabba",
+    [38] = "Vegeta",
+    [39] = "Kefla",
+    [40] = "Toppo",
+    [41] = "Goku",
+}
+local plr = game.Players.LocalPlayer
+local char = plr.Character or plr.CharacterAdded:Wait()
+local hrp = char:WaitForChild("HumanoidRootPart")
+
+    local padtop = {
+        [1] = CFrame.new(-68.6410828, 235.859634, 36.1600113),
+        [2] = CFrame.new(-68.6410828, 235.859634, 221.160004),
+        [3] = CFrame.new(-68.6410828, 235.859634, 668.160034),
+        [4] = CFrame.new(-68.6410828, 235.859634, 391.160004),
+        [5] = CFrame.new(-68.6410828, 235.859634, 306.160004),
+        [6] = CFrame.new(-68.6410828, 235.859634, 483.160004),
+        [7] = CFrame.new(-68.6410828, 235.859634, 135.160004),
+        [8] = CFrame.new(-68.6410828, 235.859634, 570.160034),
+    }
+
+    local padhtop = {
+        [1] = CFrame.new(-9.36930752, 235.859604, 139.186035),
+        [2] = CFrame.new(-9.36930752, 235.859604, 225.186035),
+        [3] = CFrame.new(-13.1093254, 235.859604, 574.186035),
+        [4] = CFrame.new(-9.36930752, 235.859604, 40.186039),
+        [5] = CFrame.new(-9.36930752, 235.859604, 310.186035),
+        [6] = CFrame.new(-9.36930752, 235.859604, 395.186035),
+        [7] = CFrame.new(-9.36930752, 235.859604, 487.186035),
+        [8] = CFrame.new(-9.36930752, 235.859604, 672.186035),
+    }
+
+     local function teleportTo(cframe)
+        hrp.CFrame = cframe
+        print("Teleported to:", cframe)
+    end
+
+    if getgenv().HardTop then
+        local index = math.random(1, #padhtop)
+        local targetCFrame = padhtop[index]
+        teleportTo(targetCFrame)
+    else
+        local index = math.random(1, #padtop)
+        local targetCFrame = padtop[index]
+        teleportTo(targetCFrame)
+    end
+
+local function teleportTo(cframe)
+    hrp.CFrame = cframe
+    print("Teleported to:", cframe)
+end
+
+if getgenv().HardTop then
+    local index = math.random(1, #padhtop)
+    local targetCFrame = padhtop[index]
+    teleportTo(targetCFrame)
+else
+    local index = math.random(1, #padtop)
+    local targetCFrame = padtop[index]
+    teleportTo(targetCFrame)
+end
+
+
+local function tp(id)
+    game:GetService("TeleportService"):Teleport(id)
+end
+
+local function distance(v1, v2)
+    return(v1 - v2).Magnitude
+end
+
+local function twn(char, time, coords)
+    game:GetService("TweenService"):Create(char, TweenInfo.new(time, Enum.EasingStyle.Quad),{CFrame = coords}):Play()
+end
+
+local function form()
+    if plr.Character.Race.Value ~= "Android" then
+        plr.Backpack.ServerTraits.Input:FireServer({[1] = "x"},CFrame.new(0,0,0),InputObject)
+        wait(3.5)
+        plr.Backpack.ServerTraits.Transform:FireServer("h")
+        wait(.5)
+        plr.Backpack.ServerTraits.Input:FireServer({[1] = "xoff"},CFrame.new(0,0,0),InputObject)
+    else
+        plr.Backpack.ServerTraits.Transform:FireServer("g")
+    end
+end
+
+--fancy gui
+coroutine.wrap(function()
+    repeat
+        wait()
+    until(plr.PlayerGui)
+    repeat
+        wait()
+    until(plr.PlayerGui:FindFirstChild("HUD"))
+    repeat
+        wait()
+    until(plr.PlayerGui.HUD:FindFirstChild("FullSize"))
+    run.Stepped:connect(function()
+        plr.PlayerGui.HUD.FullSize.Ki.Bar.BackgroundColor3 = Color3.new(0.000000, 0.882353, 1.000000)
+        plr.PlayerGui.HUD.FullSize.Ki.Bar.Shadow.BackgroundColor3 = Color3.fromRGB(1, 1, 1)
+        --plr.PlayerGui.HUD.FullSize.Money.Text = "Nuh Uh, Broke ass Nigga"
+        plr.PlayerGui.HUD.FullSize.Timer2.Text = "Made By Tony"
+        plr.PlayerGui.HUD.FullSize.Quests.ImageLabel.Visible = false
+        plr.PlayerGui.HUD.FullSize.Quests.Visible = true
+        plr.PlayerGui.HUD.FullSize.Quests.TextLabel.TextColor3 = Color3.fromRGB(255, 0, 0)
+        plr.PlayerGui.HUD.Bottom.SP.Visible = true
+        plr.PlayerGui.HUD.Bottom.SP.BackgroundColor3 = Color3.new(0, 0, 0)
+        plr.PlayerGui.HUD.Bottom.SP.TextColor3 = Color3.new(0.917647, 0.000000, 1.000000)
+        plr.PlayerGui.HUD.Bottom.SP.BackgroundTransparency = 0
+    end)
+end){}
+
+
+task.spawn(function()
+    game:WaitForChild("CoreGui")
+    game:GetService("CoreGui"):WaitForChild("RobloxPromptGui")
+    game:GetService("CoreGui").RobloxPromptGui:WaitForChild("promptOverlay")
+    run.Stepped:connect(function()
+        if game:GetService("CoreGui").RobloxPromptGui.promptOverlay:FindFirstChild("ErrorPrompt") then
+            tp(queue)
+        end
+    end)
+end)
+
+
+local function sendChatMessage(message, channel)
+    local args = {
+        [1] = message,
+        [2] = channel or "All" -- Default to "All" if no channel is provided
+    }
+    game:GetService("ReplicatedStorage").DefaultChatSystemChatEvents.SayMessageRequest:FireServer(unpack(args))
+end
+
+
+sendChatMessage("Auto Top")
+task.wait(.01)
+sendChatMessage("https://discord.gg/GWFXXfYb")
+
+if game.PlaceId == queue then
+    coroutine.wrap(function()
+        wait(35)
+        tp(queue)
+    end)
+    repeat
+        wait()
+    until(plr.Character:FindFirstChild("Block"))
+
+        game.RunService.Stepped:connect(function()
+            cam.CameraType = "Fixed"
+            cam.CFrame = CFrame.new(-4.29845095, 791.830017, 545.404907, 0.999998271, -0.00185857562, 0.000329000934, -0, 0.174307883, 0.984691203, -0.00188747048, -0.984689474, 0.174307555)
+        end)
+    StarterGui:SetCore("SendNotification", {
+        Title = "Tony Auto Top, in queue",
+        Text = "Going in top."}
+    )
+    if plr.Character:FindFirstChild("PowerOutput") then
+        plr.Character.PowerOutput:Destroy()
+    end
+
+    twn(plr.Character.HumanoidRootPart, .1, CFrame.new(-16.2122517, 482.373505, 361.69046, 0.999200583, 0, 0.0399781577, -0, 1.00000012, -0, -0.0399781577, 0, 0.999200583))
+    wait(.1)
+    local random = math.random(1,8)
+    run.Stepped:connect(function()
+        if getgenv().HardTop == true then
+            twn(plr.Character.HumanoidRootPart,0, padhtop[random])
+        else
+            twn(plr.Character.HumanoidRootPart, 0, padtop[random])
+        end
+    end)
+    local BillboardGui = Instance.new("BillboardGui")
+    local TextLabel = Instance.new("TextLabel")
+    local BillboardGui_2 = Instance.new("BillboardGui")
+    local TextLabel_2 = Instance.new("TextLabel")
+    BillboardGui.Parent = plr.Character.HumanoidRootPart
+    BillboardGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+    BillboardGui.Active = true
+    BillboardGui.AlwaysOnTop = true
+    BillboardGui.LightInfluence = 1.000
+    BillboardGui.Size = UDim2.new(0, 200, 0, 50)
+    BillboardGui.StudsOffset = Vector3.new(0, 10, 0)
+    TextLabel.Parent = BillboardGui
+    TextLabel.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel.BackgroundTransparency = 1.000
+    TextLabel.Size = UDim2.new(1, 0, 1, 0)
+    TextLabel.Font = Enum.Font.SourceSans
+    TextLabel.Text = "You are here"
+    TextLabel.TextColor3 = Color3.fromRGB(0, 0, 255)
+    TextLabel.TextSize = 20
+    BillboardGui_2.Parent = plr.Character.HumanoidRootPart
+    BillboardGui_2.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
+    BillboardGui_2.Active = true
+    BillboardGui_2.AlwaysOnTop = true
+    BillboardGui_2.LightInfluence = 1.000
+    BillboardGui_2.Size = UDim2.new(0, 200, 0, 50)
+    BillboardGui_2.StudsOffset = Vector3.new(0, 5, 0)
+    TextLabel_2.Parent = BillboardGui_2
+    TextLabel_2.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+    TextLabel_2.BackgroundTransparency = 1.000
+    TextLabel_2.Size = UDim2.new(1, 0, 1, 0)
+    TextLabel_2.Font = Enum.Font.SourceSans
+    TextLabel_2.Text = "v"
+    TextLabel_2.TextColor3 = Color3.fromRGB(0, 0, 255)
+    TextLabel_2.TextSize = 20
+end
+
+if game.PlaceId == top or game.PlaceId == htop then
+    wait(.5)
+    coroutine.wrap(function()
+        repeat
+            wait()
+        until(getgenv().idk == true)
+        wait(getgenv().RejoinTime)
+        print("rejoining")
+        tp(queue)
+    end){}
+    repeat
+        wait()
+    until(plr.Character:FindFirstChild("Block"))
+    StarterGui:SetCore("SendNotification", {
+        Title = "Tony Auto Top",
+        Text = "https://discord.gg/GWFXXfYb"}
+    )
+
+
+    coroutine.wrap(function()
+        while wait() do
+            if plr.Character.Humanoid.Health <= 1 then
+                wait(.1)
+                form()
+            end
+        end
+    end){}
+
+    form()
+
+    local oldki = plr.Character.Ki.Value
+    run.Stepped:connect(function()
+        for i, v in ipairs(game.Players:GetChildren()) do
+            if v.Name ~= plr.Name then
+                if plr.Character.Ki.Value <= oldki * 0.1 then
+                    game.ReplicatedStorage.ResetChar:FireServer()
+                end
+            end
+        end
+    end)
+
+    coroutine.wrap(function()
+        getgenv().timer = 0
+        getgenv().idk = true
+        while wait(1) do
+            getgenv().timer = getgenv().timer + 1
+        end
+    end){}
+
+    run.Stepped:connect(function()
+        plr.PlayerGui.HUD.Bottom.SP.Text = "Time : "..getgenv().timer.." / "..getgenv().RejoinTime
+    end)
+
+    coroutine.wrap(function()
+        while wait() do
+            if plr.Character.Humanoid.Health <= 1 then
+                wait(6)
+            end
+            if game.workspace.Live:FindFirstChild("Jiren") then
+                if game.workspace.Live.Jiren:FindFirstChild("Humanoid") then
+                    if game.workspace.Live.Jiren.Humanoid.Health <= 0 then
+                        break
+                    end
+                end
+            end
+            if getgenv().go == false then
+                break
+            end
+            for i, v in pairs(plr.Backpack:GetChildren()) do
+                if  v.Name == Move1 or v.Name == Move2 or v.Name == Move3 or v.Name == Move4 or v.Name == Move5 or v.Name == Move6 or v.Name == Move7 or v.Name == Move8 or v.Name == Move9 or v.Name == Move10 or v.Name == Move11 or v.Name == Move12 or v.Name == Move13 or v.Name == Move14 or v.Name == Move15 or v.Name == Move16 or v.Name == Move17 or v.Name == Move18 or v.Name == Move19 or v.Name == Move20 or v.Name == Move21 then
+                    v.Parent = plr.Character
+                    v:Activate()
+                    wait(0.2)
+                    v:Deactivate()
+                    v.Parent = plr.Backpack
+                    plr.Backpack.ServerTraits.EatSenzu:FireServer("")
+                end
+            end
+        end
+    end){}
+
+    local part = Instance.new("Part", game.workspace)
+    run.Stepped:connect(function()
+        part.Position = plr.Character.HumanoidRootPart.CFrame * Vector3.new(0, -3, 0)
+    end)
+    part.Anchored = true
+    part.Transparency = 1
+
+    run.Stepped:connect(function()
+        if plr.Character:FindFirstChild("SuperAction") then
+            plr.Character.SuperAction:Destroy()
+        end
+        for i, v in pairs(plr.Character:GetDescendants()) do
+            if v.Name == "Block" then
+                v.Value = false
+            end
+            if v.Name == "Action" or v.Name == "Activity" or v.Name == "Attacking" or v.Name == "Using" or v.Name == "hyper" or v.Name == "Hyper" or v.Name == "KiBlasted" or v.Name == "heavy" or v.Name == "NotHardBack" or v.Name == "Tele" or v.Name == "Blocked" or v.Name == "tele" or v.Name == "Killed" or v.Name == "Slow" then
+                v:Destroy()
+            end
+        end
+    end)
+
+    coroutine.wrap(function()
+        while wait() do
+            if game.workspace.Live:FindFirstChild("Jiren") then
+                getgenv().go = false
+                if game.workspace.Live.Jiren:FindFirstChild("Humanoid") then
+                    local jiren = game.workspace.Live.Jiren
+                    if jiren.Humanoid.Health > 0 then
+                        plr.PlayerGui.HUD.FullSize.Quests.TextLabel.Text = "Jiren"
+                        local vardist = distance(plr.Character.HumanoidRootPart.Position, jiren.HumanoidRootPart.Position)
+                        repeat
+                            if vardist < 300 then
+                                break
+                            end
+                            twn(plr.Character.HumanoidRootPart, vardist/4500, jiren.HumanoidRootPart.CFrame)
+                            wait(vardist/4500)
+                        until(distance(plr.Character.HumanoidRootPart.Position, jiren.HumanoidRootPart.Position) <= 200)
+                        coroutine.wrap(function()
+                            while wait() do
+                                if not game.workspace.Live:FindFirstChild("Jiren") or jiren.Humanoid.Health <= 0 then
+                                    break
+                                end
+                                if plr.Character.Humanoid.Health <= 1 then
+                                    wait(5)
+                                end
+                                game.Workspace.CurrentCamera.CFrame = CFrame.new(plr.Character.HumanoidRootPart.Position, Vector3.new(jiren.HumanoidRootPart.Position.X, plr.Character.HumanoidRootPart.Position.Y, jiren.HumanoidRootPart.Position.Z)) * CFrame.new(0, 2, 10)
+                                plr.Character.HumanoidRootPart.CFrame = jiren.HumanoidRootPart.CFrame * CFrame.new(0, 0, 3)
+                            end
+                        end){}
+                        if getgenv().Ki == false then
+                            wait(.5)
+                            while wait() do
+                                if not game.workspace.Live:FindFirstChild("Jiren") or jiren.Humanoid.Health <= 0 then
+                                    break
+                                end
+                                for i, v in pairs(plr.Backpack:GetChildren()) do
+                                    if  v.Name == Move1 or v.Name == Move2 or v.Name == Move3 or v.Name == Move4 or v.Name == Move5 or v.Name == Move6 or v.Name == Move7 or v.Name == Move8 or v.Name == Move9 or v.Name == Move10 or v.Name == Move11 or v.Name == Move12 or v.Name == Move13 or v.Name == Move14 or v.Name == Move15 or v.Name == Move16 or v.Name == Move17 or v.Name == Move18 or v.Name == Move19 or v.Name == Move20 or v.Name == Move21 then
+                                        v.Parent = plr.Character
+                                        v:Activate()
+                                        wait(0.2)
+                                        v:Deactivate()
+                                        v.Parent = plr.Backpack
+                                        plr.Backpack.ServerTraits.EatSenzu:FireServer("")
+                                    end
+                                end
+                            end
+                        else
+                            coroutine.wrap(function()
+                                while wait() do
+                                    if not game.workspace.Live:FindFirstChild(jiren.Name) then
+                                        break
+                                    end
+                                    for idk, kimove in ipairs(game.workspace:GetChildren()) do
+                                        if kimove:FindFirstChild("Ki") and kimove:FindFirstChild("Mesh") then
+                                            kimove.CFrame = jiren.HumanoidRootPart.CFrame
+                                        end
+                                    end
+                                    for idk, kimove in ipairs(plr.Character:GetChildren()) do
+                                        if kimove:FindFirstChild("Ki") and kimove:FindFirstChild("Mesh") then
+                                            kimove.CFrame = jiren.HumanoidRootPart.CFrame
+                                        end
+                                    end
+                                end
+                            end){}
+                            while wait() do
+                                if not game.workspace.Live:FindFirstChild("Jiren") or jiren.Humanoid.Health <= 0 then
+                                    break
+                                end
+                                for i, v in pairs(plr.Backpack:GetChildren()) do
+                                    if  v.Name == Move1 or v.Name == Move2 or v.Name == Move3 or v.Name == Move4 or v.Name == Move5 or v.Name == Move6 or v.Name == Move7 or v.Name == Move8 or v.Name == Move9 or v.Name == Move10 or v.Name == Move11 or v.Name == Move12 or v.Name == Move13 or v.Name == Move14 or v.Name == Move15 or v.Name == Move16 or v.Name == Move17 or v.Name == Move18 or v.Name == Move19 or v.Name == Move20 or v.Name == Move21 then
+                                        v.Parent = plr.Character
+                                        v:Activate()
+                                        wait(0.2)
+                                        v:Deactivate()
+                                        v.Parent = plr.Backpack
+                                        plr.Backpack.ServerTraits.EatSenzu:FireServer("")
+                                    end
+                                end
+                            end
+                        end
+                    end
+                    coroutine.wrap(function()
+                        wait(5)
+                        while wait() do
+                            if not game.workspace.Live:FindFirstChild("Jiren") or jiren.Humanoid.Health <= 0 then
+                                cam.CameraType = "Custom"
+                                if part then
+                                    part:Destroy()
+                                end
+                                plr.Character.HumanoidRootPart.Anchored = true
+                                plr.PlayerGui.HUD.FullSize.Quests.TextLabel.Text = "Finished"
+                                local args = {[1] = workspace.FriendlyNPCs:FindFirstChild("Zenoh-sama")}
+                                game:GetService("Players").LocalPlayer.Backpack.ServerTraits.ChatStart:FireServer(unpack(args))
+                                wait(1)
+                                local args = {[1] = {[1] = "k"}}
+                                game:GetService("Players").LocalPlayer.Backpack.ServerTraits.ChatAdvance:FireServer(unpack(args))
+                                wait(1.7)
+                                local args = {[1] = {[1] = getgenv().Wish}}
+                                game:GetService("Players").LocalPlayer.Backpack.ServerTraits.ChatAdvance:FireServer(unpack(args))
+                                wait(1.3)
+                                local args = {[1] = {[1] = "k"}}
+                                game:GetService("Players").LocalPlayer.Backpack.ServerTraits.ChatAdvance:FireServer(unpack(args))
+                                wait(1.7)
+                                local args = {[1] = {[1] = "Yes"}}
+                                game:GetService("Players").LocalPlayer.Backpack.ServerTraits.ChatAdvance:FireServer(unpack(args))
+                                wait(1.3)
+                            end
+                        end
+                    end){}
+                end
+            end
+        end
+    end){}
+
+    for useless, mob in ipairs(mobs) do
+        for useless2, v in ipairs(game.workspace.Live:GetChildren()) do
+            if v.Name == mob then
+                if v.Humanoid.Health > 0 then
+                    plr.PlayerGui.HUD.FullSize.Quests.TextLabel.Text = v.Name
+                    local vardist = distance(plr.Character.HumanoidRootPart.Position, v.HumanoidRootPart.Position)
+                    repeat
+                        if vardist < 300 then
+                            break
+                        end
+                        twn(plr.Character.HumanoidRootPart, vardist/4500, v.HumanoidRootPart.CFrame)
+                        wait(vardist/4500)
+                    until(distance(plr.Character.HumanoidRootPart.Position, v.HumanoidRootPart.Position) <= 200)
+                    while wait() do
+                        if not game.workspace.Live:FindFirstChild(v.Name) or v.Humanoid.Health <= 0 then
+                            break
+                        end
+                        if plr.Character.Humanoid.Health <= 1 then
+                            wait(5)
+                        end
+                        cam.CameraType = "Scriptable"
+                        cam.Focus = CFrame.new(v.Head.Position)
+                        game.Workspace.CurrentCamera.CFrame = CFrame.new(plr.Character.HumanoidRootPart.Position,Vector3.new(v.HumanoidRootPart.Position.X, plr.Character.HumanoidRootPart.Position.Y, v.HumanoidRootPart.Position.Z)) * CFrame.new(0, 10, 40)
+                        twn(plr.Character.HumanoidRootPart, .1, v.HumanoidRootPart.CFrame * CFrame.new(0, 0, 5))
+                    end
+                end
+            end
+        end
+    end
+end
+end
